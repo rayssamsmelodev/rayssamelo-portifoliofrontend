@@ -1,0 +1,625 @@
+/* ====================================================================
+   CONFIGURAÇÃO INICIAL E FONTES GLOBAIS
+   ==================================================================== */
+@font-face {
+    font-family: 'Brittany';
+    src: url('assets/fonts/BrittanySignature.ttf') format('truetype');
+}
+@font-face {
+    font-family: 'TT Tricks';
+    src: url('assets/fonts/TTTricks-Regular.otf') format('opentype');
+}
+:root {
+    --cor-gradiente-portfolio: linear-gradient(135deg, #ff66c4, #8a2be2); 
+    --cor-fundo-portfolio: #1a1a2e; 
+    --cor-texto-claro: #ffffff;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { text-align: center; }
+.font-brittany { font-family: 'Brittany', cursive; }
+.font-belleza { font-family: 'Belleza', sans-serif; }
+.font-pt-serif { font-family: 'PT Serif', serif; } 
+h1, h2, h3, h4 { font-weight: normal; }
+/* ====================================================================
+   ESTILOS GLOBAIS DO PORTFÓLIO (PÁGINA PRINCIPAL)
+   ==================================================================== */
+body.portfolio-page { background: var(--cor-fundo-portfolio); color: var(--cor-texto-claro); font-family: 'Belleza', sans-serif;}
+.portfolio-page .page-section { min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 40px 5%; }
+.portfolio-page .header-content { display: flex; flex-direction: column; align-items: center; gap: 60px; }
+.portfolio-page #inicio h1 { font-size: 5rem; line-height: 0.8; }
+.portfolio-page #inicio h2 { font-size: 1.5rem; max-width: 80%; }
+.portfolio-page .about-container { max-width: 700px; }
+.portfolio-page .section-title { font-size: 3.5rem; margin-bottom: 20px; }
+.portfolio-page .bio-text { font-size: 1.1rem; line-height: 1.7; margin-bottom: 30px; }
+.portfolio-page #conheca .btn-gradient { margin-top: 20px; display: inline-block; }
+.portfolio-page .button-group { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+.portfolio-page .btn-gradient, .portfolio-page .btn-project, .portfolio-page .btn-detail {
+    background: var(--cor-gradiente-portfolio); color: var(--cor-texto-claro); padding: 15px 30px;
+    text-decoration: none; font-family: 'Belleza', sans-serif; font-weight: bold;
+    border-radius: 5px; border: none; cursor: pointer; transition: transform 0.2s; font-size: 0.9rem;
+}
+.portfolio-page .btn-gradient:hover, .portfolio-page .btn-project:hover, .portfolio-page .btn-detail:hover { transform: scale(1.05); }
+.portfolio-page .projects-section { display: flex; align-items: center; gap: 60px; max-width: 1200px; margin: 0 auto; text-align: left; }
+.portfolio-page .projects-title { font-family: 'PT Serif', serif; font-size: 1.5rem; line-height: 1.2; flex: 1; }
+.portfolio-page .projects-list { display: flex; flex-direction: column; gap: 30px; width: 100%; flex: 1.5; }
+.portfolio-page .project-item { display: flex; align-items: center; gap: 20px; }
+.portfolio-page .project-item .material-icons { font-size: 50px; color: var(--cor-texto-claro); }
+.portfolio-page .project-info { display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 15px; }
+.portfolio-page .project-text { flex-grow: 1; }
+.portfolio-page .project-info h3 { font-size: 1.5rem; }
+.portfolio-page .project-info p { font-size: 0.9rem; opacity: 0.8; }
+.portfolio-page .btn-project { padding: 10px 25px; white-space: nowrap; }
+.portfolio-page .details-section { background-color: #12121f; }
+.portfolio-page .details-list { display: flex; flex-direction: column; gap: 30px; width: 100%; max-width: 800px; }
+.portfolio-page .detail-item { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+.portfolio-page .detail-item h3 { font-family: 'Belleza', sans-serif; font-size: 2rem; text-align: left; }
+/* ====================================================================
+   PADRÃO PARA CABEÇALHOS DE PÁGINAS DE PROJETO
+   ==================================================================== */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+}
+/* ====================================================================
+   PÁGINA DE IMÓVEIS (imoveis.html)
+   ==================================================================== */
+body.imoveis-page { background-color: #4a5b4e; color: var(--cor-texto-claro); font-family: 'Belleza', sans-serif; }
+.imoveis-page .assinatura { font-size: 1.8rem; }
+.imoveis-page .btn-voltar {
+    background: transparent; border: 2px solid var(--cor-texto-claro); color: var(--cor-texto-claro);
+    padding: 8px 15px; text-decoration: none; border-radius: 5px; font-weight: bold;
+}
+.imoveis-page .imoveis-main-container { display: grid; grid-template-columns: 1fr 1.7fr; gap: 40px; max-width: 1200px; margin: 40px auto; padding: 0 5%; }
+.imoveis-page .coluna-filtros { text-align: left; }
+.imoveis-page .titulo-busca { font-family: 'Lora', serif; font-size: 3rem; line-height: 1.2; margin-bottom: 30px; }
+.imoveis-page .form-filtros { display: flex; flex-direction: column; gap: 15px; }
+.imoveis-page .form-filtros select, .imoveis-page .form-filtros input {
+    width: 100%; padding: 10px; background-color: transparent; border: 1px solid var(--cor-texto-claro);
+    color: var(--cor-texto-claro); font-family: 'Belleza', sans-serif; font-size: 0.9rem; border-radius: 5px;
+}
+.imoveis-page .form-filtros select option { background-color: #3a4b3e; }
+.imoveis-page .form-filtros input::placeholder { color: rgba(255, 255, 255, 0.7); }
+.imoveis-page .btn-filtrar {
+    background-color: #d9d9d9; color: #333; padding: 10px 20px; border: none;
+    border-radius: 5px; font-size: 1rem; font-weight: bold; cursor: pointer; margin-top: 10px;
+}
+.imoveis-page .coluna-resultados { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; }
+.imoveis-page .card-imovel { background-color: rgba(0, 0, 0, 0.1); border-radius: 8px; overflow: hidden; }
+.imoveis-page .card-imagem-placeholder { display: flex; justify-content: center; align-items: center; height: 180px; background-color: #cde4d4; color: #333; font-weight: bold; border: 3px solid #ff66c4; }
+.imoveis-page .card-info { padding: 15px; text-align: center; }
+.imoveis-page .card-descricao { font-size: 0.9rem; margin-bottom: 15px; min-height: 50px; }
+.imoveis-page .btn-detalhes {
+    background-color: #d9d9d9; color: #333; padding: 10px 20px; text-decoration: none;
+    font-weight: bold; border-radius: 5px; display: inline-block;
+}
+
+/* ====================================================================
+   PÁGINA DO PLANNER DIÁRIO (planner.html)
+   ==================================================================== */
+body.planner-page { background: linear-gradient(135deg, #ffa9f9, #f6deff); font-family: 'Belleza', sans-serif; }
+.planner-page .planner-header .assinatura { font-size: 1.8rem; color: #3e3e3e; }
+.planner-page .btn-voltar-planner {
+    border: 2px solid #00543d; color: #00543d; padding: 8px 15px; border-radius: 8px;
+    text-decoration: none; font-weight: bold;
+}
+.planner-page .planner-main-container {
+    max-width: 1100px; width: 95%; margin: 100px auto 40px; background-color: rgba(255, 255, 255, 0.8);
+    padding: 40px; border-radius: 20px; box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+}
+.planner-page .planner-top-section { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+.planner-page .planner-title { font-family: 'Playfair Display', serif; color: #00543d; font-size: 3.5rem; text-align: left; }
+.planner-page .date-display-wrapper { text-align: center; }
+.planner-page .date-label { color: #00543d; font-weight: bold; font-size: 0.9rem; }
+.planner-page .date-display {
+    background: linear-gradient(135deg, #ffa9f9, #f6deff); border: 2px solid #00543d; color: #00543d;
+    padding: 8px 15px; border-radius: 10px; font-weight: bold; margin-top: 5px;
+}
+.planner-page .planner-content { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+.planner-page .column { display: flex; flex-direction: column; }
+.planner-page .column-title {
+    font-family: 'Raleway', sans-serif; color: #00543d; font-size: 1.3rem; font-weight: 700;
+    text-align: left; margin-bottom: 20px; border-bottom: 1px solid rgba(0, 84, 61, 0.2); padding-bottom: 10px;
+}
+.planner-page .add-item-form { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+.planner-page .add-btn {
+    background-color: #00543d; color: white; padding: 12px; border: none;
+    border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 1rem;
+}
+.planner-page .item-input {
+    width: 100%; padding: 12px; border: 2px solid #00543d; background-color: #f6deff;
+    border-radius: 8px; font-size: 1rem; color: #333;
+}
+.planner-page .item-list { list-style: none; padding: 0; color: #333; }
+.planner-page .item-list li { padding: 10px 0; border-bottom: 1px solid rgba(0, 84, 61, 0.15); display: flex; align-items: center; gap: 10px; }
+.planner-page #task-list { counter-reset: tasks; }
+.planner-page #task-list li::before { counter-increment: tasks; content: counter(tasks); font-weight: bold; color: #00543d; }
+.planner-page #obs-list { counter-reset: obs; }
+.planner-page #obs-list li::before { counter-increment: obs; content: counter(obs); font-weight: bold; color: #00543d; }
+.planner-page .task-text { flex-grow: 1; }
+.planner-page li.completed .task-text { text-decoration: line-through; opacity: 0.5; }
+.planner-page .task-actions { display: flex; gap: 5px; }
+.planner-page .status-btn, .planner-page .delete-btn {
+    border: 1px solid #00543d; background: white; cursor: pointer; border-radius: 50%;
+    width: 24px; height: 24px; display: flex; justify-content: center; align-items: center;
+    font-family: 'Material Icons'; font-size: 16px; line-height: 1; color: #00543d;
+}
+.planner-page .status-btn.done { background-color: #28a745; border-color: #28a745; color: white; }
+.planner-page .status-btn.not-done { background-color: #dc3545; border-color: #dc3545; color: white; }
+
+/* ====================================================================
+   PÁGINA DE VERSÍCULOS (versiculos.html)
+   ==================================================================== */
+body.versiculos-page {
+    background-color: var(--cor-fundo-portfolio);
+    color: var(--cor-texto-claro);
+    font-family: 'Belleza', sans-serif;
+}
+.versiculos-page .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+.versiculos-page .assinatura {
+    font-size: 1.8rem;
+}
+.versiculos-page .versiculos-main-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 5%;
+}
+.versiculos-page .versiculos-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 40px;
+}
+.versiculos-page .daily-verse {
+    text-align: center;
+    font-size: 1.5rem;
+    font-style: italic;
+    margin-bottom: 60px;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+}
+.versiculos-page .bio-nav-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-bottom: 80px;
+}
+.versiculos-page .project-card {
+    text-decoration: none;
+    transition: transform 0.3s;
+    background-color: #2a2a3a;
+    color: var(--cor-texto-claro);
+}
+.versiculos-page .project-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+.versiculos-page .project-card:hover {
+    transform: translateY(-5px);
+}
+.versiculos-page .btn-card-link {
+    background: var(--cor-gradiente-portfolio);
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    display: inline-block;
+    font-size: 0.9rem;
+    color: var(--cor-texto-claro);
+}
+.versiculos-page .bio-section {
+    padding: 60px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.versiculos-page .bio-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+.versiculos-page .bio-content {
+    text-align: left;
+    line-height: 1.8;
+    max-width: 800px;
+    margin: 0 auto 30px;
+    font-size: 1.1rem;
+}
+.versiculos-page .quote-generator {
+    text-align: center;
+}
+.versiculos-page .btn-ia {
+    background: transparent;
+    border: 2px solid var(--cor-gradiente-portfolio);
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    color: var(--cor-texto-claro);
+}
+.versiculos-page .btn-ia:hover {
+    background-color: rgba(255, 102, 196, 0.1);
+}
+.versiculos-page .quote-display {
+    margin-top: 20px;
+    font-style: italic;
+    font-size: 1.2rem;
+    min-height: 50px;
+    color: #ff66c4;
+}
+/* ====================================================================
+   PÁGINA DO CONVERSOR (conversor.html)
+   ==================================================================== */
+/* 1. LAYOUT GERAL E FUNDO */
+body.converter-page-v2 {
+    background: linear-gradient(135deg, #00bf63, #63918b);
+    font-family: 'Belleza', sans-serif;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.converter-wrapper {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 5%;
+}
+
+/* 2. CABEÇALHO (TOPO) */
+.converter-header {
+    background-color: #63918b;
+    width: 100vw; /* CRÍTICO: Ocupa 100% da largura da tela */
+    position: absolute;
+    top: 0;
+    left: 0;
+    text-align: center;
+    padding: 20px 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.converter-title {
+    color: white;
+    font-size: 2.5rem;
+}
+
+/* 3. CARD PRINCIPAL */
+.converter-main-card {
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.15);
+    width: 100%;
+    max-width: 500px; /* CORREÇÃO: Diminui o tamanho do card */
+    text-align: left;
+    margin-top: 120px; /* Espaço para o cabeçalho */
+}
+
+.rate-display {
+    text-align: center;
+    font-weight: bold;
+    color: #00bf63;
+    margin-bottom: 25px;
+    font-size: 0.9rem;
+}
+
+/* 4. CAMPOS DE CONVERSÃO */
+.field-group, .conversion-group {
+    margin-bottom: 20px;
+}
+.field-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+.conversion-group {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+}
+.currency-field {
+    flex: 1;
+}
+.swap-button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: #00bf63;
+    padding: 5px;
+}
+.swap-button .material-icons {
+    font-size: 36px;
+    transition: transform 0.3s;
+}
+.swap-button:hover .material-icons {
+    transform: rotate(180deg);
+}
+#amount, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #63918b;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    color: #333;
+}
+
+/* 5. BOTÃO E RESULTADO */
+.btn-converter {
+    width: 100%;
+    background-color: #005f3b;
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    margin-top: 15px;
+    transition: background-color 0.2s;
+    font-family: 'Playfair Display', serif; /* CORREÇÃO: Aplica a fonte The Seasons */
+}
+
+.result-display {
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    padding: 20px 0 10px;
+    min-height: 40px;
+    word-wrap: break-word;
+}
+
+/* 6. RODAPÉ FIXO */
+.converter-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    width: 100%;
+    color: white;
+    margin-top: auto;
+}
+
+.btn-voltar-converter {
+    color: white;
+    border: 1px solid white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+}
+/* ====================================================================
+   RESPONSIVIDADE GERAL FINAL (PARA CELULARES E TABLETS)
+   ==================================================================== */
+
+/* Estilos aplicados em telas com até 900px de largura (tablets) */
+@media (max-width: 900px) {
+    /* --- PÁGINA PRINCIPAL (index.html) --- */
+    .projects-section {
+        flex-direction: column; /* Empilha o título e a lista de projetos */
+        gap: 40px;
+    }
+    .projects-title {
+        text-align: center; /* Centraliza o título "Projetos pessoais..." */
+    }
+
+    /* --- PÁGINA DE IMÓVEIS (imoveis.html) --- */
+    .imoveis-main-container {
+        grid-template-columns: 1fr; /* Empilha os filtros e os cards */
+    }
+    .titulo-busca {
+        text-align: center;
+    }
+
+    /* --- PÁGINA DO PLANNER (planner.html) --- */
+    .planner-content {
+        grid-template-columns: 1fr; /* Empilha as colunas de Tarefas e Observações */
+    }
+    .planner-top-section {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .planner-title {
+        text-align: center;
+    }
+}
+/* Estilos aplicados em telas com até 600px de largura (celulares) */
+@media (max-width: 600px) {
+    /* --- PÁGINA PRINCIPAL (index.html) --- */
+    #inicio h1 {
+        font-size: 4.5rem; /* Diminui o nome "Rayssa Melo" */
+    }
+    #inicio h2 {
+        font-size: 1.2rem;
+    }
+    .projects-list {
+        gap: 20px;
+    }
+    .project-item {
+        flex-direction: column; /* Empilha o ícone e o texto do projeto */
+        align-items: flex-start;
+    }
+    .project-info {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    .details-list {
+        text-align: center;
+    }
+    .detail-item {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .detail-item h3 {
+        text-align: center;
+    }
+
+    /* --- PÁGINA DE IMÓVEIS (imoveis.html) --- */
+    .imoveis-header {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .titulo-busca {
+        font-size: 2.2rem;
+    }
+    .coluna-resultados {
+        grid-template-columns: 1fr; /* Apenas 1 card por linha */
+    }
+
+    /* --- PÁGINA DO PLANNER (planner.html) --- */
+    .planner-title {
+        font-size: 2.5rem;
+    }
+
+    /* --- PÁGINA DE VERSÍCULOS (versiculos.html) --- */
+    .versiculos-title {
+        font-size: 2rem;
+    }
+    .texto-versiculo {
+        font-size: 1.5rem;
+    }
+}
+/* ====================================================================
+   RESPONSIVIDADE GERAL FINAL (PARA CELULARES E TABLETS)
+   ==================================================================== */
+/* Estilos aplicados em telas com até 900px de largura (tablets) */
+@media (max-width: 900px) {
+    
+    /* CRÍTICO: Empilha as colunas de Imóveis e Planner */
+    .imoveis-main-container, .planner-content {
+        grid-template-columns: 1fr !important; 
+        gap: 40px;
+    }
+    /* --- PÁGINA PRINCIPAL (index.html) --- */
+    .projects-section {
+        flex-direction: column; 
+        gap: 40px;
+    }
+    .projects-title {
+        text-align: center; 
+    }
+    .titulo-busca {
+        text-align: center;
+    }
+    .coluna-filtros {
+        margin-bottom: 20px;
+    }
+    .planner-top-section {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .planner-title {
+        text-align: center;
+    }
+}
+@media (max-width: 600px) {
+    /* --- AJUSTES DE FONTES E LAYOUT --- */
+    #inicio h1 { font-size: 4.5rem; }
+    .titulo-busca { font-size: 2.2rem; }
+    .coluna-resultados {
+        grid-template-columns: 1fr; /* Apenas 1 card por linha */
+    }
+    .projects-title {
+        font-size: 2rem;
+    }
+}
+/* ====================================================================
+   ESTILOS DA PÁGINA DE DETALHES DOS PROJETOS
+   ==================================================================== */
+body.details-page-bg {
+    background-color: var(--cor-fundo-portfolio);
+    color: var(--cor-texto-claro);
+    font-family: 'Belleza', sans-serif;
+}
+.details-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+.details-main-container {
+    max-width: 900px;
+    margin: 20px auto 60px;
+    padding: 0 5%;
+    text-align: left;
+}
+.details-title {
+    font-size: 3.5rem;
+    margin-bottom: 50px;
+    text-align: center;
+    line-height: 1.2;
+    background: var(--cor-gradiente-portfolio);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.project-section {
+    margin-bottom: 50px;
+}
+.project-section h2 {
+    font-family: 'PT Serif', serif;
+    font-size: 1.8rem;
+    color: var(--cor-texto-claro);
+    border-bottom: 2px solid var(--cor-gradiente-portfolio);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+.project-section p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #ccc; /* Cor de texto secundária */
+}
+.code-snippet {
+    margin-top: 30px;
+}
+.code-snippet h3 {
+    font-family: 'Belleza', sans-serif;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    color: #fff;
+}
+pre {
+    background-color: #0e0e1a; /* Fundo mais escuro para o código */
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #333;
+    overflow-x: auto; /* Adiciona rolagem se o código for muito largo */
+}
+code {
+    font-family: 'Courier New', Courier, monospace; /* Fonte monoespaçada para código */
+    font-size: 0.9rem;
+    color: #a9b7c6; /* Cor de texto comum para código */
+}
+/* ====================================================================
+   ESTILO UNIFICADO PARA O BOTÃO "VOLTAR"
+   ==================================================================== */
+.btn-voltar {
+    background: transparent;
+    border: 2px solid var(--cor-texto-claro);
+    color: var(--cor-texto-claro);
+    padding: 8px 15px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-family: 'Belleza', sans-serif;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+.btn-voltar:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planner Diário | Rayssa Melo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Playfair+Display:wght@700&family=Raleway:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="planner-page">
+    <header class="planner-header page-header">
+        <div class="assinatura font-brittany">Rayssa Melo</div>
+        <a href="index.html" class="btn-voltar-planner">← Voltar ao Portfólio</a>
+    </header>
+    <main class="planner-main-container">
+        <div class="planner-top-section">
+            <h1 class="planner-title">Planejamento diário</h1>
+            <div class="date-display-wrapper">
+                <span class="date-label">DATA:</span>
+                <div id="date-display" class="date-display"></div>
+            </div>
+        </div>
+        <div class="planner-content">
+            <div class="column">
+                <h2 class="column-title">TAREFAS PARA HOJE</h2>
+                <div class="add-item-form">
+                    <button id="add-task-btn" class="add-btn">ADICIONAR TAREFA</button>
+                    <input type="text" id="task-input" class="item-input">
+                </div>
+                <ul id="task-list" class="item-list"></ul>
+            </div>
+            <div class="column">
+                <h2 class="column-title">OBSERVAÇÕES</h2>
+                <div class="add-item-form">
+                    <button id="add-obs-btn" class="add-btn">Adicionar observação</button>
+                    <input type="text" id="obs-input" class="item-input">
+                </div>
+                <ol id="obs-list" class="item-list"></ol>
+            </div>
+        </div>
+    </main>
+    <script src="planner.js"></script>
+</body>
+</html>

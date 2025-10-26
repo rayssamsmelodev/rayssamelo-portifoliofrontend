@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Busca de Imóveis em Maceió | Rayssa Melo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Lora:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="imoveis-page">
+    <header class="imoveis-header page-header">
+        <div class="assinatura font-brittany">Rayssa Melo</div>
+        <a href="index.html" class="btn-voltar">← Voltar ao Portfólio</a>
+    </header>
+    <main class="imoveis-main-container">
+        <aside class="coluna-filtros">
+            <h1 class="titulo-busca">Encontre seu imóvel dos sonhos em Maceió AL</h1>
+            <form class="form-filtros" id="imoveis-form">
+                <select name="bairro" id="filtro-bairro"><option value="">Todos os bairros</option></select>
+                <input type="text" name="valor-min" id="filtro-valor-min" placeholder="Valor Mínimo (R$)">
+                <input type="text" name="valor-max" id="filtro-valor-max" placeholder="Valor Máximo (R$)">
+                <select name="tipo" id="filtro-tipo"><option value="">Tipo de Imóvel</option></select>
+                <button type="submit" class="btn-filtrar">FILTRAR</button>
+            </form>
+        </aside>
+        <section class="coluna-resultados" id="imoveis-grid">
+            </section>
+    </main>
+    <script src="imoveis.js"></script>
+</body>
+</html>

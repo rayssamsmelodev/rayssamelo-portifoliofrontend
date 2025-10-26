@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes: Conversor de Moedas | Rayssa Melo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Belleza&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="details-page-bg">
+
+    <header class="details-header">
+        <div class="assinatura font-brittany">Rayssa Melo</div>
+        <a href="index.html#detalhes" class="btn-voltar">← Voltar</a>
+    </header>
+
+    <main class="details-main-container">
+        <h1 class="details-title font-pt-serif">Projeto: Conversor de Moedas</h1>
+        
+        <section class="project-section">
+            <h2>Descrição do Projeto</h2>
+            <p>Uma aplicação que converte valores entre diferentes moedas, demonstrando a habilidade de consumir dados de uma API externa e lidar com lógica assíncrona.</p>
+        </section>
+
+        <section class="project-section">
+            <h2>O Desafio</h2>
+            <p>Um conversor precisa de taxas de câmbio reais. No entanto, o que acontece se a API que fornece esses dados falhar ou for bloqueada pelo navegador do usuário (devido a políticas de CORS em ambiente local)? A aplicação não pode simplesmente quebrar.</p>
+        </section>
+
+        <section class="project-section">
+            <h2>A Solução</h2>
+            <p>Implementei uma lógica <strong>async/await</strong> para consumir uma API de cotações em tempo real usando <strong>fetch</strong>. Para garantir a robustez, criei um sistema de "fallback" dentro de um bloco <strong>try/catch</strong>. Se a API falhar, a aplicação utiliza uma tabela de taxas fixas e atualizadas, garantindo que o projeto seja 100% funcional para o usuário em qualquer cenário.</p>
+        </section>
+
+        <section class="project-section">
+            <h2>Código-Fonte (Snippets)</h2>
+            <div class="code-snippet">
+                <h3>JavaScript: Consumo de API com Fallback (conversor.js)</h3>
+                <pre><code>
+const fetchRate = async (from, to) => {
+    try {
+        const response = await fetch(`${API_BASE_URL}${from}`);
+        const data = await response.json();
+        // ... Lógica de sucesso ...
+    } catch (error) {
+        // Fallback: usar valor fixo em caso de falha de API
+        console.error("Erro ao buscar API:", error);
+        exchangeRate = TAXAS_FIXAS[from][to] || 1; 
+    }
+};
+                </code></pre>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

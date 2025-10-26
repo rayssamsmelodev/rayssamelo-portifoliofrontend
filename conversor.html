@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor de Moedas | Rayssa Melo</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="converter-page-v2">
+
+    <div class="converter-wrapper">
+        <header class="converter-header">
+            <h1 class="converter-title font-playfair">Conversor de moedas rápido</h1>
+        </header>
+
+        <main class="converter-main-card">
+            <form id="converter-form">
+                <p id="conversion-rate-display" class="rate-display">Buscando cotação atual...</p>
+
+                <div class="field-group amount-group">
+                    <label for="amount">Valor a converter</label>
+                    <input type="text" id="amount" value="1.00"> 
+                </div>
+
+                <div class="conversion-group">
+                    <div class="currency-field">
+                        <label>De</label>
+                        <select id="from-currency">
+                            <option value="BRL" selected>BRL - Real</option>
+                            <option value="USD">USD - Dólar</option>
+                            <option value="EUR">EUR - Euro</option>
+                        </select>
+                    </div>
+
+                    <button type="button" id="swap-button" class="swap-button" title="Inverter moedas">
+                        <span class="material-icons">swap_horiz</span>
+                    </button>
+
+                    <div class="currency-field">
+                        <label>Para</label>
+                        <select id="to-currency">
+                            <option value="USD" selected>USD - Dólar</option>
+                            <option value="EUR">EUR - Euro</option>
+                            <option value="BRL">BRL - Real</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div id="result-display" class="result-display">
+                    </div>
+
+                <button type="submit" class="btn-converter font-playfair">CONVERTER</button>
+            </form>
+        </main>
+    </div>
+
+    <footer class="converter-footer">
+        <div class="assinatura font-brittany">Rayssa Melo</div>
+        <a href="index.html" class="btn-voltar-converter">← Voltar ao Portfólio</a>
+    </footer>
+
+    <script src="conversor.js"></script>
+</body>
+</html>
